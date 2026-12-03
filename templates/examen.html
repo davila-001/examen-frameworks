@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen de Frameworks</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: #e6f0fa; 
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        h1 { 
+            color: #4a8fc7; 
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 28px;
+        }
+        h2 { 
+            color: #5fa3d0; 
+            border-bottom: 2px solid #b9d8f0; 
+            padding-bottom: 8px;
+            margin: 35px 0 20px;
+            font-size: 19px;
+        }
+        .pregunta { 
+            background: #ffffff; 
+            margin: 15px 0; 
+            padding: 20px; 
+            border-radius: 10px; 
+            border-left: 4px solid #91c4e8;
+            box-shadow: 0 2px 6px rgba(145, 196, 232, 0.15);
+        }
+        .pregunta strong {
+            color: #3c6e94;
+            font-size: 15px;
+        }
+        .opciones { 
+            margin: 12px 0 0 25px; 
+        }
+        .opciones label {
+            color: #557896;
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            accent-color: #5fa3d0;
+            margin-right: 8px;
+        }
+        input[type="text"] { 
+            padding: 8px 12px; 
+            width: 260px; 
+            border-radius: 6px; 
+            border: 1px solid #a8c8e4;
+            background: #f4f9fc;
+            color: #3c6e94;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #74b4e0;
+            background: #fff;
+        }
+        button { 
+            background: #91c4e8; 
+            color: #2c5c80; 
+            border: none; 
+            padding: 14px 40px; 
+            font-size: 17px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            display: block;
+            margin: 40px auto 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        button:hover { 
+            background: #74b4e0; 
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>📝 Examen de Frameworks</h1>
+        <form action="/calificar" method="POST">
+
+            <h2>📌 Parte 1: Selección múltiple</h2>
+            {% for p in preguntas_opcion %}
+            <div class="pregunta">
+                <strong>{{ p.id }}.- {{ p.texto }}</strong>
+                <div class="opciones">
+                    {% for clave, valor in p.opciones.items() %}
+                    <label>
+                        <input type="radio" name="p{{ p.id }}" value="{{ clave }}" required> 
+                        {{ clave }}) {{ valor }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <h2>🔵 Parte 2: Verdadero o Falso</h2>
+            {% for p in preguntas_vf %}
+            <div class="pregunta">
+                <strong>{{ p.id }}.- {{ p.texto }}</strong><br>
+                <div class="opciones">
+                    <label><input type="radio" name="p{{ p.id }}" value="True" required> ✅ Verdadero</label>
+                    <label><input type="radio" name="p{{ p.id }}" value="False"> ❌ Falso</label>
+                </div>
+            </div>
+            {% endfor %}
+
+            <h2>✏️ Parte 3: Completar oraciones</h2>
+            {% for p in preguntas_completar %}
+            <div class="pregunta">
+                <strong>{{ p.id }}.- {{ p.texto }}</strong><br>
+                <input type="text" name="p{{ p.id }}" placeholder="Escribe tu respuesta aquí" required>
+            </div>
+            {% endfor %}
+
+            <button type="submit">📤 Enviar Examen</button>
+        </form>
+    </div>
+</body>
+</html>

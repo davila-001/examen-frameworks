@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados del Examen</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: #e6f0fa; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .contenedor {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(130, 178, 218, 0.25);
+            border: 1px solid #cfe2f3;
+        }
+        h1 { 
+            color: #4a8fc7; 
+            font-size: 26px;
+            margin-bottom: 30px;
+        }
+        .datos { 
+            background: #d9eaf7; 
+            padding: 22px; 
+            border-radius: 10px; 
+            margin: 20px 0;
+        }
+        .datos p {
+            color: #4a789c;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .nota { 
+            font-size: 52px; 
+            font-weight: bold; 
+            color: #3b8ec2; 
+            margin: 25px 0;
+        }
+        .mensaje {
+            color: #6fa8d0;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        button { 
+            background: #91c4e8; 
+            color: #2c5c80; 
+            border: none; 
+            padding: 12px 30px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        button:hover { 
+            background: #74b4e0; 
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>🎉 Resultados del Examen</h1>
+        
+        <div class="datos">
+            <p>✅ Respuestas correctas: <strong>{{ correctas }} / 20</strong></p>
+            <p>❌ Respuestas incorrectas: <strong>{{ incorrectas }}</strong></p>
+        </div>
+        
+        <p>Calificación obtenida:</p>
+        <div class="nota">{{ calificacion }} / 2.0</div>
+        
+        <p class="mensaje">💡 Regla: Por cada 2 respuestas incorrectas se restan 0.2 puntos</p>
+        
+        <button onclick="location.href='/'">🏠 Volver al Inicio</button>
+    </div>
+</body>
+</html>
